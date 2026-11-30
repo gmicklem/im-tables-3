@@ -39,7 +39,7 @@
   :cljs  {:extra-paths ["shim"]
           :extra-deps  {org.clojure/clojure       {:mvn/version "1.12.7"}
                         org.clojure/clojurescript {:mvn/version "1.11.132"}
-                        thheller/shadow-cljs      {:mvn/version "2.28.18"}}}
+                        thheller/shadow-cljs      {:mvn/version "2.28.23"}}}
 
   ;; browser dev tooling for the demo page (shadow-cljs preloads devtools by itself)
   :cljs-dev {:extra-deps {binaryage/devtools {:mvn/version "1.0.7"}}}
