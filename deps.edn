@@ -56,4 +56,4 @@
            :ns-default build}
 
   ;; clojure -T:build:deploy deploy   (kept apart: deps-deploy drags in the AWS SDK)
-  :deploy {:extra-deps {slipset/deps-deploy {:mvn/version "0.2.2"}}}}}
+  :deploy {:extra-deps {slipset/deps-deploy {:mvn/version "0.2.5"}}}}}
