@@ -2,11 +2,11 @@
   :licence "LGPL-2.1-only"
   :description "ClojureScript library to display and manipulate InterMine query results on a webpage"
   :url "http://www.intermine.org"
-  :dependencies [[org.clojure/clojure "1.12.0"]
-                 [org.clojure/clojurescript "1.11.132"]
-                 [org.clojure/core.async "1.1.587"]
+  :dependencies [[org.clojure/clojure "1.12.8"]
+                 [org.clojure/clojurescript "1.12.145"]
+                 [org.clojure/core.async "1.9.865"]
                  [re-frame "1.4.7"]
-                 [reagent "1.2.0"]
+                 [reagent "1.3.0"]
                  ;; reagent 1.1+ no longer brings React: lein builds take it from cljsjs
                  ;; (deps.edn builds from npm, see package.json).
                  [cljsjs/react "18.3.1-1"]
@@ -15,7 +15,7 @@
                  [cljsjs/highlight "11.7.0-0"]
                  [joshkh/ctrlz "0.3.0"]
                  [binaryage/oops "0.7.2"]
-                 [inflections "0.13.2"]
+                 [inflections "0.15.0"]
                  ;; lein cannot use git dependencies, so it stays on the last Clojars release; deps.edn
                  ;; pins imcljs 1.7.0-SNAPSHOT by git sha until 1.7.0 is released (gate depcheck
                  ;; compares the artifact name only for git dependencies).
@@ -24,10 +24,10 @@
                  ;; so lein builds stay on 2.4.4, which still runs on React 18.
                  [cljsjs/react-select "2.4.4-0" :exclusions [cljsjs/react cljsjs/react-dom]]]
 
-  :plugins [[lein-cljsbuild "1.1.7"]
-            [lein-ancient "0.6.15"]
+  :plugins [[lein-cljsbuild "1.1.8"]
+            [lein-ancient "0.7.0"]
             [lein-pdo "0.1.1"]
-            [lein-cljfmt "0.6.1"]
+            [lein-cljfmt "0.9.2"]
             [lein-shell "0.5.0"]]
 
   :cljfmt {:indents {wait-for [[:inner 0]]
@@ -69,16 +69,16 @@
 
   :main im-tables.core
 
-  :profiles {:dev {:dependencies [[binaryage/devtools "1.0.0"]
+  :profiles {:dev {:dependencies [[binaryage/devtools "1.0.7"]
                                   [day8.re-frame/re-frame-10x "1.12.3"]
-                                  [day8.re-frame/tracing "0.6.2"]
+                                  [day8.re-frame/tracing "0.9.2"]
                                   [figwheel-sidecar "0.5.20"]
-                                  [cider/piggieback "0.4.2"]]
-                   :plugins [[lein-figwheel "0.5.19"]]}
+                                  [cider/piggieback "0.8.0"]]
+                   :plugins [[lein-figwheel "0.5.20"]]}
              :build {:prep-tasks ["build"]}
              :uberjar {:prep-tasks ["build"]}
              :repl {:source-paths ["dev"]}
-             :kaocha {:dependencies [[day8.re-frame/test "0.1.5"]
+             :kaocha {:dependencies [[day8.re-frame/test "0.1.7"]
                                      [lambdaisland/kaocha "1.91.1392"]
                                      [lambdaisland/kaocha-cljs "1.9.181"]]}}
 
